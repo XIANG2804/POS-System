@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./Checkout.css";
 import formatPlate from "../utils/formatPlate";
 
-function Checkout({ items, setItems }) {
+function Checkout({ items, setItems, onCreateOrder }) {
   const listItem = items.map((product) => (
     <div key={product.id} className="item-list">
       <p>{product.name}</p>
@@ -91,6 +91,10 @@ function Checkout({ items, setItems }) {
     if (!validateCheckout()) {
       return;
     }
+    const newOrder = {
+      date: date,
+      numberPlate: numberPlate,
+    };
     console.log("Checkout Successful");
   }
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./Checkout.css";
 import formatPlate from "../utils/formatPlate";
 
+// TODO 要改一下命名和注解
+
 function Checkout({ items, setItems, onCreateOrder }) {
   const listItem = items.map((product) => (
     <div key={product.id} className="item-list">
@@ -94,9 +96,20 @@ function Checkout({ items, setItems, onCreateOrder }) {
     const newOrder = {
       date: date,
       numberPlate: numberPlate,
+      items: items.map((product) => {
+        return {
+          productId: product.id,
+          productName: product.name,
+          unitPrice: product.price,
+          quantity: product.quantity,
+          subtotal: product.quantity * product.price,
+        };
+      }),
     };
     console.log("Checkout Successful");
   }
+
+
 
   const today = new Date();
   const year = today.getFullYear();
@@ -240,6 +253,7 @@ function Checkout({ items, setItems, onCreateOrder }) {
 
     </div>
   );
+
 }
 
 export default Checkout;

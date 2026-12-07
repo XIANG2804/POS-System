@@ -96,6 +96,7 @@ function Checkout({ items, setItems, onCreateOrder }) {
     const newOrder = {
       date: date,
       numberPlate: numberPlate,
+      totalAmount: total,
       items: items.map((product) => {
         return {
           productId: product.id,
@@ -104,8 +105,10 @@ function Checkout({ items, setItems, onCreateOrder }) {
           quantity: product.quantity,
           subtotal: product.quantity * product.price,
         };
-      }),
+      })
     };
+    onCreateOrder(newOrder);
+    setItems([]);
     console.log("Checkout Successful");
   }
 

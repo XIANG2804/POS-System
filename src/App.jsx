@@ -34,6 +34,23 @@ function App() {
     console.log("Received Order:", completedOrder);
   }
 
+
+
+
+
+
+  //TODO
+  function handleCreateJob(numberPlate) {
+    console.log(numberPlate);
+  }
+
+
+
+
+
+
+
+
   return (
     <div className="app">
       <Sidebar />
@@ -49,7 +66,7 @@ function App() {
           items={items}
           setItems={setItems}
         />
-        <CreateJob />
+        <CreateJob handleCreateJob={handleCreateJob} />
       </main>
     </div>
   );

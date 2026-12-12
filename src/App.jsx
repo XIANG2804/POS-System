@@ -24,7 +24,7 @@ function App() {
       ...newOrder,
       invoiceNumber: invoiceNumber
     };
-    setOrders((previousOrders) => {
+    setOrders((previousOrders) => {  // previousJobs 是 React 传进来的最新 activeJobs State
       return [
         ...previousOrders,
         completedOrder,
@@ -40,8 +40,24 @@ function App() {
 
 
   //TODO
-  function handleCreateJob(numberPlate) {
-    console.log(numberPlate);
+  function handleCreateJob(numberPlate) { //接收numberPlate资料
+    const now = new Date();
+    const newJob = {
+      jobId: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+      numberPlate: numberPlate,
+      items: [],
+      status: "In Progress",
+    };
+    setActiveJobs((previousJobs) => {
+      return [
+        ...previousJobs,
+        newJob,
+      ];
+    });
+    console.log(newJob);
+    console.log(activeJobs)
   }
 
 
@@ -66,7 +82,7 @@ function App() {
           items={items}
           setItems={setItems}
         />
-        <CreateJob handleCreateJob={handleCreateJob} />
+        <CreateJob handleCreateJob={handleCreateJob} /> {/* 左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数 */}
       </main>
     </div>
   );

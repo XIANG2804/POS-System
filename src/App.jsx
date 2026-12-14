@@ -24,22 +24,16 @@ function App() {
       ...newOrder,
       invoiceNumber: invoiceNumber
     };
-    setOrders((previousOrders) => {  // previousJobs 是 React 传进来的最新 activeJobs State
+    setOrders((previousOrders) => {
       return [
         ...previousOrders,
         completedOrder,
       ];
     });
-
     console.log("Received Order:", completedOrder);
   }
 
 
-
-
-
-
-  //TODO
   function handleCreateJob(numberPlate) { //接收numberPlate资料
     const now = new Date();
     const newJob = {
@@ -50,17 +44,46 @@ function App() {
       items: [],
       status: "In Progress",
     };
-    setActiveJobs((previousJobs) => {
+    setActiveJobs((previousJobs) => { // previousJobs 是 React 传进来的最新 activeJobs State
       return [
         ...previousJobs,
         newJob,
       ];
     });
+
     console.log(newJob);
     console.log(activeJobs)
   }
 
+  function handleFindJob(jobId) {
+    const targetJob = activeJobs.find((order) => {
+      if (order.jobId === jobId) {
+        return order
+      };
+    });
 
+    if (targetJob === undefined) {
+      console.log("Job Not Found");
+      return;
+    }
+    return targetJob;
+  }
+
+  // 根据 jobId 找到指定维修单，并更新它的 status
+  function handleUpdateJobStatus(jobId, newStatus) {
+    setActiveJobs((previewJobs) => {
+      return previewJobs.map((order) => {
+        if (order.jobId === jobId) {
+          return {
+            ...order,
+            status: newStatus,
+          }
+        } else {
+          return order
+        };
+      })
+    })
+  };
 
 
 
@@ -82,7 +105,7 @@ function App() {
           items={items}
           setItems={setItems}
         />
-        <CreateJob handleCreateJob={handleCreateJob} /> {/* 左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数 */}
+        <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
       </main>
     </div>
   );

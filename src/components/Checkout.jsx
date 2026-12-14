@@ -20,7 +20,7 @@ function Checkout({ items, setItems, onCreateOrder }) {
 
 
   function increaseQuantity(id) {
-    setItems(// const [items, setItems] = useState
+    setItems(                                       // const [items, setItems] = useState
       items.map((product) => { //map()逐个检查items里的商品,暂时叫它product
         if (product.id === id) { //找到要增加数量的id
           return { //返回一个新的商品对象

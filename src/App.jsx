@@ -9,6 +9,7 @@ function App() {
   const [items, setItems] = useState([]);
   const [orders, setOrders] = useState([]);
   const [activeJobs, setActiveJobs] = useState([]);
+  const [selectedJobId, setSelectedJobId] = useState(null);
 
   function handleCreateOrder(newOrder) {
     const today = new Date();
@@ -71,12 +72,14 @@ function App() {
 
   // 根据 jobId 找到指定维修单，并更新它的 status
   function handleUpdateJobStatus(jobId, newStatus) {
+    const now = new Date();
     setActiveJobs((previewJobs) => {
       return previewJobs.map((order) => {
         if (order.jobId === jobId) {
           return {
             ...order,
             status: newStatus,
+            updatedAt: now,
           }
         } else {
           return order
@@ -87,7 +90,18 @@ function App() {
 
 
 
-
+  const jobList = activeJobs.map((allJob) => {
+    return (
+      <div key={allJob.jobId}>
+        <p>{allJob.numberPlate}</p>
+        <p>{allJob.status}</p>
+        <p>{allJob.createdAt.toLocaleString()}</p>
+        <p>{allJob.updatedAt.toLocaleString()}</p>
+        <button onClick={() => handleUpdateJobStatus(allJob.jobId, allJob.status === "Hold" ? "In Progress" : "Hold")}>{allJob.status === "Hold" ? "Resume" : "Hold"}</button>
+        <button onClick={() => setSelectedJobId(allJob.jobId)}>{selectedJobId === allJob.jobId ? "Selected" : "Select"}</button>
+      </div>
+    )
+  });
 
 
   return (
@@ -106,6 +120,7 @@ function App() {
           setItems={setItems}
         />
         <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
+        {jobList}
       </main>
     </div>
   );

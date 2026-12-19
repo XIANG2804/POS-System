@@ -88,6 +88,34 @@ function App() {
     })
   };
 
+  function handleAddItemToJob(product) {
+    const now = new Date();
+    const targetJob = handleFindJob(selectedJobId)
+
+    if (targetJob === undefined) {
+      return false;
+    }
+
+    const existProduct = targetJob.items.find(
+      (item) => item.id === product.id
+    );
+
+
+    if (existProduct) {
+      setActiveJobs(activeJobs.map((order) => {
+        if (order.jobId === selectedJobId) {
+          return {
+            ...order,
+            items: order.items.map(), //TODO 还没写完
+            updatedAt: now,
+          }
+
+        } else {
+          return order;
+        }
+      }))
+    }
+  }
 
 
   const jobList = activeJobs.map((allJob) => {
@@ -118,6 +146,7 @@ function App() {
         <Stock
           items={items}
           setItems={setItems}
+          handleAddItemToJob={handleAddItemToJob}
         />
         <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
         {jobList}

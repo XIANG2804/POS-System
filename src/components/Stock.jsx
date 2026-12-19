@@ -1,6 +1,6 @@
 import "./Stock.css";
 
-function Stock({ items, setItems }) { //从App.jsx进来的
+function Stock({ items, setItems, handleAddItemToJob }) { //从App.jsx进来的
   const products = [
     {
       id: 0,
@@ -24,7 +24,7 @@ function Stock({ items, setItems }) { //从App.jsx进来的
     <div
       key={product.id}
       className="product-card"
-      onClick={() => addToCart(product)}>
+      onClick={() => handleAddItemToJob(product)}>
       <p>{product.name}</p>
       <p>{product.price}</p>
     </div>

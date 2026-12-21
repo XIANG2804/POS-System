@@ -90,6 +90,12 @@ function App() {
 
   function handleAddItemToJob(product) {
     const now = new Date();
+
+    if (selectedJobId === null) {
+      console.log("Please Select a Job First");
+      return false;
+    }
+
     const targetJob = handleFindJob(selectedJobId)
 
     if (targetJob === undefined) {
@@ -106,10 +112,37 @@ function App() {
         if (order.jobId === selectedJobId) {
           return {
             ...order,
-            items: order.items.map(), //TODO 还没写完
+            items: order.items.map((item) => {
+              if (item.id === product.id) {
+                return {
+                  ...item,
+                  quantity: item.quantity + 1
+                }
+              } else {
+                return item;
+              }
+            }),
             updatedAt: now,
           }
+        } else {
+          return order;
+        }
+      }))
+    } else {
+      setActiveJobs(activeJobs.map((order) => {
+        if (order.jobId === selectedJobId) {
+          return {
+            ...order,
+            items: [
+              ...order.items,
+              {
+                ...product,
+                quantity: 1,
+              }
+            ],
+            updatedAt: now,
 
+          }
         } else {
           return order;
         }
@@ -131,6 +164,8 @@ function App() {
     )
   });
 
+  const selectedJob = selectedJobId !== null ? handleFindJob(selectedJobId) : null;
+  const selectedItems = selectedJob?.items;
 
   return (
     <div className="app">

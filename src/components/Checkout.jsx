@@ -4,8 +4,8 @@ import formatPlate from "../utils/formatPlate";
 
 // TODO 要改一下命名和注解
 
-function Checkout({ items, setItems, onCreateOrder }) {
-  const listItem = items.map((product) => (
+function Checkout({ items, setItems, onCreateOrder, selectedItems }) {
+  const listItem = selectedItems.map((product) => (
     <div key={product.id} className="item-list">
       <p>{product.name}</p>
       <p>{product.quantity}</p>

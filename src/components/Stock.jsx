@@ -1,6 +1,6 @@
 import "./Stock.css";
 
-function Stock({ items, setItems, handleAddItemToJob }) { //从App.jsx进来的
+function Stock({ items, setItems, handleAddItemToJob, selectedItems }) { //从App.jsx进来的
   const products = [
     {
       id: 0,
@@ -29,6 +29,10 @@ function Stock({ items, setItems, handleAddItemToJob }) { //从App.jsx进来的
       <p>{product.price}</p>
     </div>
   ));
+
+  const selectedItemList = selectedItems.map((item) => {
+    return `${item.name} x ${item.quantity}`;
+  });
 
   function addToCart(clickedProduct) {  //创建addToCart函数, 接收被点击product的资料,并命名为clickedProduct
     const existProduct = items.find(    //items是购物车里的商品数组,能找到第一个符合条件的商品就返回,找不到就undefined
@@ -60,7 +64,8 @@ function Stock({ items, setItems, handleAddItemToJob }) { //从App.jsx进来的
   return (
     <div>
       <h2>Stocks</h2>
-      {productList}
+      <p>{productList}</p>
+      <p>{selectedItemList}</p>
     </div>
   );
 };

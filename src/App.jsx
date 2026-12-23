@@ -150,6 +150,17 @@ function App() {
     }
   }
 
+  function selectedOrderIncreaseQuantity(id) {
+    const targetJob = handleFindJob(selectedJobId);
+
+    setActiveJobs(activeJobs.map((order) => {
+      if (order.jobId === selectedJobId) {
+        //TODO
+      }
+    }))
+  }
+
+
 
   const jobList = activeJobs.map((allJob) => {
     return (
@@ -164,8 +175,11 @@ function App() {
     )
   });
 
-  const selectedJob = selectedJobId !== null ? handleFindJob(selectedJobId) : null;
-  const selectedItems = selectedJob?.items;
+  const selectedJob = selectedJobId !== null
+    ? handleFindJob(selectedJobId)
+    : null;
+
+  const selectedItems = selectedJob?.items ?? [];
 
   return (
     <div className="app">
@@ -177,11 +191,14 @@ function App() {
           items={items}
           setItems={setItems}
           onCreateOrder={handleCreateOrder}
+          selectedItems={selectedItems}
+          selectedOrderIncreaseQuantity={selectedOrderIncreaseQuantity}
         />  {/*props名称 = App里真正的函数*/}
         <Stock
           items={items}
           setItems={setItems}
           handleAddItemToJob={handleAddItemToJob}
+          selectedItems={selectedItems}
         />
         <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
         {jobList}

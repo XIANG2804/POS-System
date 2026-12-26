@@ -4,7 +4,7 @@ import formatPlate from "../utils/formatPlate";
 
 // TODO 要改一下命名和注解
 
-function Checkout({ items, setItems, onCreateOrder, selectedItems }) {
+function Checkout({ items, setItems, onCreateOrder, selectedItems, selectedOrderIncreaseQuantity }) {
   const listItem = selectedItems.map((product) => (
     <div key={product.id} className="item-list">
       <p>{product.name}</p>
@@ -20,20 +20,8 @@ function Checkout({ items, setItems, onCreateOrder, selectedItems }) {
 
 
   function increaseQuantity(id) {
-    setItems(                                       // const [items, setItems] = useState
-      items.map((product) => { //map()逐个检查items里的商品,暂时叫它product
-        if (product.id === id) { //找到要增加数量的id
-          return { //返回一个新的商品对象
-            ...product, //复制原本商品的所有资料
-            quantity: product.quantity + 1, //商品quantity加1
-          };
-        } else {  //反之
-          return product; //保留原本商品,不做更改
-        }
-      })
-    );
+    selectedOrderIncreaseQuantity(id)
   }
-
 
 
 

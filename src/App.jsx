@@ -151,60 +151,113 @@ function App() {
   }
 
   function selectedOrderIncreaseQuantity(id) {
-    const targetJob = handleFindJob(selectedJobId);
-
+    const now = new Date();
     setActiveJobs(activeJobs.map((order) => {
       if (order.jobId === selectedJobId) {
-        //TODO
+        return {
+          ...order,
+          items: order.items.map((item) => {
+            if (item.id === id) {
+              return {
+                ...item,
+                quantity: item.quantity + 1
+              }
+            } else {
+              return item;
+            }
+          }),
+          updatedAt: now,
+        }
+      } else {
+        return order;
       }
     }))
   }
 
+  function selectedOrderDecreaseQuantity(id) {
+    const now = new Date();
+    const targetJob = handleFindJob(selectedJobId)
+    const targetProduct = targetJob.items.find(
+      (item) => item.id === id
+    );
 
 
-  const jobList = activeJobs.map((allJob) => {
-    return (
-      <div key={allJob.jobId}>
-        <p>{allJob.numberPlate}</p>
-        <p>{allJob.status}</p>
-        <p>{allJob.createdAt.toLocaleString()}</p>
-        <p>{allJob.updatedAt.toLocaleString()}</p>
-        <button onClick={() => handleUpdateJobStatus(allJob.jobId, allJob.status === "Hold" ? "In Progress" : "Hold")}>{allJob.status === "Hold" ? "Resume" : "Hold"}</button>
-        <button onClick={() => setSelectedJobId(allJob.jobId)}>{selectedJobId === allJob.jobId ? "Selected" : "Select"}</button>
-      </div>
-    )
-  });
 
-  const selectedJob = selectedJobId !== null
-    ? handleFindJob(selectedJobId)
-    : null;
+    setActiveJobs(activeJobs.map((order) => {
+      if (order.jobId === selectedJobId) {
+        return {
+          ...order,
+          items: order.items.map((item) => {
+            if (targetProduct.quantity === 1) {
+              return {
+                ...order,
+                items: order.items.filter((product) => product.id !== id),
+                updatedAt: now,
+              }
 
-  const selectedItems = selectedJob?.items ?? [];
+              //TODO
+              if (item.id === id) {
+                return {
+                  ...item,
+                  quantity: item.quantity - 1
+                }
+              } else {
+                return item;
+              }
+            }),
+          updatedAt: now,
+        }
+      } else {
+        return order;
+      }
+    }))
+  }
+}
 
+
+const jobList = activeJobs.map((allJob) => {
   return (
-    <div className="app">
-      <Sidebar />
-
-      <main>
-        <h1>POS SYSTEM</h1>
-        <Checkout
-          items={items}
-          setItems={setItems}
-          onCreateOrder={handleCreateOrder}
-          selectedItems={selectedItems}
-          selectedOrderIncreaseQuantity={selectedOrderIncreaseQuantity}
-        />  {/*props名称 = App里真正的函数*/}
-        <Stock
-          items={items}
-          setItems={setItems}
-          handleAddItemToJob={handleAddItemToJob}
-          selectedItems={selectedItems}
-        />
-        <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
-        {jobList}
-      </main>
+    <div key={allJob.jobId}>
+      <p>{allJob.numberPlate}</p>
+      <p>{allJob.status}</p>
+      <p>{allJob.createdAt.toLocaleString()}</p>
+      <p>{allJob.updatedAt.toLocaleString()}</p>
+      <button onClick={() => handleUpdateJobStatus(allJob.jobId, allJob.status === "Hold" ? "In Progress" : "Hold")}>{allJob.status === "Hold" ? "Resume" : "Hold"}</button>
+      <button onClick={() => setSelectedJobId(allJob.jobId)}>{selectedJobId === allJob.jobId ? "Selected" : "Select"}</button>
     </div>
-  );
+  )
+});
+
+const selectedJob = selectedJobId !== null
+  ? handleFindJob(selectedJobId)
+  : null;
+
+const selectedItems = selectedJob?.items ?? [];
+
+return (
+  <div className="app">
+    <Sidebar />
+
+    <main>
+      <h1>POS SYSTEM</h1>
+      <Checkout
+        items={items}
+        setItems={setItems}
+        onCreateOrder={handleCreateOrder}
+        selectedItems={selectedItems}
+        selectedOrderIncreaseQuantity={selectedOrderIncreaseQuantity}
+      />  {/*props名称 = App里真正的函数*/}
+      <Stock
+        items={items}
+        setItems={setItems}
+        handleAddItemToJob={handleAddItemToJob}
+        selectedItems={selectedItems}
+      />
+      <CreateJob handleCreateJob={handleCreateJob} /> {/*左边是传给 CreateJob 的 Prop 名称，右边是 App 定义的函数*/}
+      {jobList}
+    </main>
+  </div>
+);
 }
 
 export default App;
